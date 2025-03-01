@@ -1,11 +1,11 @@
 import prisma from "@/lib/prisma";
 import { ITEM_PER_PAGE } from "@/lib/settings";
 import Table from "@/components/Table";
-import TableSearch from "@/components/TableSearch";
+import TableSearch from "@/components/shared/TableSearch";
 import Pagination from "@/components/Pagination";
 import AdmitCardButton from "@/components/AdmitCardButton";
-// import { authOptions } from "@/auth";
-// import { getServerSession } from "next-auth";
+import SortButton from "@/components/shared/SortButton";
+
 
 
 
@@ -26,9 +26,30 @@ const AdmitPage = async ({
     { header: "Actions", accessor: "actions" },
   ];
 
-  const { page, perPage } = await searchParams;
+  const { page, perPage, sort, ...queryParams } = await searchParams;
   const p = page ? parseInt(page) : 1;
   const itemsPerPage = perPage ? parseInt(perPage) : ITEM_PER_PAGE;
+
+  const query: any = {};
+
+  if (queryParams) {
+    for (const [key, value] of Object.entries(queryParams)) {
+      if (value !== undefined) {
+        switch (key) {
+          case "search":
+            query.student = {
+              OR: [
+                { name: { contains: value, mode: "insensitive" } },
+                { username: { contains: value, mode: "insensitive" } },
+              ],
+            };
+            break;
+          default:
+            break;
+        }
+      }
+    }
+  }
 
 const [paidStudents, count] = await prisma.$transaction([
     prisma.payment.findMany({
@@ -52,6 +73,9 @@ const [paidStudents, count] = await prisma.$transaction([
       },
       take: itemsPerPage,
       skip: itemsPerPage * (p - 1),
+      orderBy: {
+        createdAt: (sort as "asc" | "desc") || "desc",
+      },
     }),
     prisma.payment.count({
       where: {
@@ -93,7 +117,10 @@ const [paidStudents, count] = await prisma.$transaction([
     <div className="bg-white dark:bg-[#18181b] p-4 rounded-md flex-1 m-4 mt-0">
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-xl font-bold">Admit Cards</h1>
+        <div className="flex gap-2">
         <TableSearch />
+          <SortButton />
+        </div>
       </div>
 
       <Table 

@@ -1,13 +1,13 @@
 import FormModal from "@/components/forms/FormModal";
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
-import TableSearch from "@/components/TableSearch";
+import TableSearch from "@/components/shared/TableSearch";
 import prisma from "@/lib/prisma";
 import { ITEM_PER_PAGE } from "@/lib/settings";
 import { Assignment, Class, Prisma, Subject, Teacher } from "@prisma/client";
-import Image from "next/image";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/auth";
+import SortButton from "@/components/shared/SortButton";
 
 type AssignmentList = Assignment & {
   subject: Subject[];
@@ -82,7 +82,7 @@ const AssignmentListPage = async ({
     </tr>
   );
 
-  const { page, perPage, ...queryParams } = await searchParams;
+  const { page, perPage, sort, ...queryParams } = await searchParams;
   const itemsPerPage = perPage ? parseInt(perPage) : ITEM_PER_PAGE;
   const p = page ? parseInt(page) : 1;
 
@@ -133,6 +133,9 @@ const AssignmentListPage = async ({
       // },
       take: itemsPerPage,
       skip: itemsPerPage * (p - 1),
+      orderBy: {
+        startDate: (sort as "asc" | "desc") || "desc",
+      },
     }),
     prisma.assignment.count({ where: query }),
 
@@ -146,12 +149,11 @@ const AssignmentListPage = async ({
         <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
           <TableSearch />
           <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
+            {/* <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
               <Image src="/filter.png" alt="" width={14} height={14} />
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/sort.png" alt="" width={14} height={14} />
-            </button>
+            </button> */}
+            <SortButton />
+
             {(role === "admin" || role === "teacher") && (
               <FormModal table="assignment" type="create" />
             )} 

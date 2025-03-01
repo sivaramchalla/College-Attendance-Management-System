@@ -1,8 +1,7 @@
 import FormContainer from "@/components/forms/FormContainer";
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
-import TableSearch from "@/components/TableSearch";
-
+import TableSearch from "@/components/shared/TableSearch";
 import prisma from "@/lib/prisma";
 import { ITEM_PER_PAGE } from "@/lib/settings";
 import { Class, Prisma, Student } from "@prisma/client";
@@ -10,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/auth";
+import SortButton from "@/components/shared/SortButton";
 
 type StudentList = Student & { class: Class };
 
@@ -29,12 +29,11 @@ const StudentListPage = async ({
     {
       header: "Student ID",
       accessor: "studentId",
-      className: "hidden md:table-cell",
     },
     {
       header: "Phone",
       accessor: "phone",
-      className: "table-cell",
+      className: "hidden lg:table-cell",
     },
     {
       header: "Address",
@@ -68,7 +67,7 @@ const StudentListPage = async ({
           <p className="text-xs text-gray-500">{item.class.name}</p>
         </div>
       </td>
-      <td className="hidden md:table-cell text-center">{item.username}</td>
+      <td className=" text-center">{item.username}</td>
       <td className="hidden md:table-cell text-center">{item.phone}</td>
       <td className="hidden md:table-cell text-center">{item.address}</td>
       <td>
@@ -86,7 +85,7 @@ const StudentListPage = async ({
     </tr>
   );
 
-  const { page, perPage, ...queryParams } = await searchParams;
+  const { page, perPage, sort, ...queryParams } = await searchParams;
 
   const p = page ? parseInt(page) : 1;
   const itemsPerPage = perPage ? parseInt(perPage) : ITEM_PER_PAGE;
@@ -120,6 +119,9 @@ const StudentListPage = async ({
       },
       take: itemsPerPage,
       skip: itemsPerPage * (p - 1),
+      orderBy: {
+        username: (sort as "asc" | "desc") || "asc",
+      },
     }),
     prisma.student.count({ where: query }),
   ]);
@@ -132,12 +134,10 @@ const StudentListPage = async ({
         <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
           <TableSearch />
           <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
+            {/* <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
               <Image src="/filter.png" alt="" width={14} height={14} />
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-lamaYellow">
-              <Image src="/sort.png" alt="" width={14} height={14} />
-            </button>
+            </button> */}
+            <SortButton />
             {role === "admin" && 
             <FormContainer table="student" type="create" />
             }
