@@ -3,19 +3,8 @@ import { MdContactEmergency } from "react-icons/md";
 
 
 const emergencyNumbers = [
-  { service: 'National Emergency Service', number: '999' },
-  { service: 'Fire Service and Civil Defence', number: '102' },
-  { service: 'Ambulance Service', number: '999' },
-  { service: 'Police', number: '999' },
-  { service: 'Women and Children Ministry Helpline', number: '109' },
-  { service: 'Health Services', number: '16263' },
-  { service: 'Agricultural Information Services', number: '16123' },
-  { service: 'Legal Services', number: '16430' },
-  { service: 'National Information Service', number: '333' },
-  { service: 'IEDCR Helpline for COVID-19', number: '10655' },
-  { service: 'Anti Corruption Commission', number: '106' },
-  { service: 'Dhaka WASA', number: '16162' },
-  { service: 'Disaster Preparedness', number: '1090' },
+  { service: 'College Medical Support', number: '999' },
+ 
 ];
 
 const EmergencyNumbers: React.FC = () => {

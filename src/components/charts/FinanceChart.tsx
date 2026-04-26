@@ -41,7 +41,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
           >
             <span style={{ color: entry.color }}>{entry.name}:</span>
             <span className="font-semibold">
-              ৳{entry.value.toLocaleString()}
+              Rs{entry.value.toLocaleString()}
             </span>
           </p>
         ))}
@@ -49,7 +49,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
           <p className="flex items-center justify-between gap-4 text-sm">
             <span>Net:</span>
             <span className={`font-semibold ${net >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-              {net >= 0 ? '৳' : '-৳'}{Math.abs(net).toLocaleString()}
+              {net >= 0 ? 'Rs' : '-Rs'}{Math.abs(net).toLocaleString()}
             </span>
           </p>
           <p className="flex items-center justify-between gap-4 text-xs text-gray-500 mt-1">
@@ -90,7 +90,7 @@ const FinanceChart = ({ data }: FinanceChartProps) => {
           tick={{ fill: "#d1d5db" }}
           tickLine={false}
           tickMargin={20}
-          tickFormatter={(value) => `৳${value.toLocaleString()}`}
+          tickFormatter={(value) => `Rs${value.toLocaleString()}`}
         />
         <Tooltip content={<CustomTooltip />} />
         <Legend

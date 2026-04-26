@@ -50,6 +50,7 @@ const menuItems = [
   { icon: <IoNewspaperSharp />, label: "Class Materials", href: "/list/class-materials", visible: ["admin", "teacher", "student"] },
   { icon: <GiNewspaper />, label: "Assignments", href: "/list/assignments", visible: ["teacher", "student"] },
   { icon: <FaUsersRectangle />, label: "Attendance", href: "/list/attendance", visible: ["admin", "teacher"] },
+  { icon: <FaUsersRectangle />, label: "Face Recognition", href: "/list/face-recognition", visible: ["admin", "teacher"] },
   { icon: <GrMoney />, label: "Finance", href: "/list/finance", visible: ["admin"] },
   {
     icon: <GiNotebook />,
@@ -57,21 +58,21 @@ const menuItems = [
     visible: ["admin", "teacher", "student"],
     subLevel: [
       { subIcon: <MdOutlineEventNote />, subLabel: "Routine", subHref: "exams/routine", visible: ["admin", "teacher", "student"] },
-      { subIcon: <RiPagesLine />, subLabel: "Admit", subHref: "exams/admit", visible: ["admin"] },
+      // { subIcon: <RiPagesLine />, subLabel: "Admit", subHref: "exams/admit", visible: ["admin"] },
       { subIcon: <PiExam />, subLabel: "Results", subHref: "results", visible: ["admin", "teacher"] },
       { subIcon: <PiExam />, subLabel: "Your Results", subHref: "student-result", visible: ["student"] },
     ],
   },
-  {
-    icon: <CiWallet />,
-    label: "Payments",
-    visible: ["admin", "student"],
-    subLevel: [
-      { subIcon: <FaAmazonPay />, subLabel: "Online Payment", subHref: "payment/online-payment", visible: ["admin", "student"] },
-      { subIcon: <MdOutlinePayments />, subLabel: "Make Payment", subHref: "payment", visible: ["admin"] },
-      { subIcon: <RiFileList3Line />, subLabel: "Payment History", subHref: "payment/payment-history", visible: ["admin"] },
-    ],
-  },
+  // {
+  //   icon: <CiWallet />,
+  //   label: "Payments",
+  //   visible: ["admin", "student"],
+  //   subLevel: [
+  //     { subIcon: <FaAmazonPay />, subLabel: "Online Payment", subHref: "payment/online-payment", visible: ["admin", "student"] },
+  //     { subIcon: <MdOutlinePayments />, subLabel: "Make Payment", subHref: "payment", visible: ["admin"] },
+  //     { subIcon: <RiFileList3Line />, subLabel: "Payment History", subHref: "payment/payment-history", visible: ["admin"] },
+  //   ],
+  // },
   {
     icon: <FaUsersCog />,
     label: "User Management",
@@ -93,7 +94,7 @@ const Menu = () => {
       <SidebarHeader>
         <Link href="/" className="flex items-center gap-2 mb-2">
           <Image src="/logo.png" alt="logo" width={32} height={32} />
-          <span className="font-bold text-2xl">GenSchool</span>
+          <span className="font-bold text-2xl">AMS</span>
         </Link>
 
       </SidebarHeader>

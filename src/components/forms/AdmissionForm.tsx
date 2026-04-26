@@ -61,17 +61,12 @@ const AdmissionForm: React.FC<FormProps> = ({
     "AB(-ve)",
   ];
   const board = [
-    "Barishal",
-    "Dhaka",
-    "Cumilla",
-    "Dinajpur",
-    "Jessore",
-    "Mymensingh",
-    "Rajshahi",
-    "Sylhet",
-    "Madrasah",
-    "BTEB",
+    "SSC",              // Board of Secondary Education, Andhra Pradesh
+    "CBSE",               // Central Board of Secondary Education
+    "ICSE",               // Indian Certificate of Secondary Education
+    "Other State Board"   // For students from other states if needed
   ];
+  
   return (
     <div className="w-full mx-auto p-4 bg-white dark:bg-[#18181b]  shadow-lg  shadow-md rounded-md ">
       <h1 className="text-2xl font-bold mb-4 text-center">
@@ -137,7 +132,7 @@ const AdmissionForm: React.FC<FormProps> = ({
             </label>
             <input
               type="text"
-              value="Bangladeshi"
+              value="Indian"
               {...register("nationality")}
               readOnly
               className="mt-1 block w-full p-2 border border-gray-300 rounded-md bg-gray-100 dark:bg-gray-800"
@@ -159,7 +154,7 @@ const AdmissionForm: React.FC<FormProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700  ">
-              Birth Certificate/NID No
+              Caste Certificate No
             </label>
             <input
               type="text"
@@ -174,8 +169,8 @@ const AdmissionForm: React.FC<FormProps> = ({
               Religion
             </label>
             <select {...register("religion")} className="mt-1 block w-full p-2 border border-gray-300 rounded-md">
-              <option>Islam</option>
               <option>Hindu</option>
+              <option>Islam</option>
               <option>Christian</option>
               <option>Others</option>
             </select>
@@ -292,8 +287,8 @@ const AdmissionForm: React.FC<FormProps> = ({
             </label>
             <select {...register("sscEquivalent")} className="mt-1 block w-full p-2 border border-gray-300 rounded-md">
               <option>SSC</option>
-              <option>Dhakhil</option>
-              <option>Vocational</option>
+              <option>ICSE</option>
+              <option>CBSE</option>
               <option>Others</option>
             </select>
             {errors.sscEquivalent && <p className="text-red-500">{errors.sscEquivalent.message}</p>}
@@ -376,11 +371,10 @@ const AdmissionForm: React.FC<FormProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700  ">
-              HSC/Equivalent
+             Inter/Diploma
             </label>
             <select {...register("hscEquivalent")} className="mt-1 block w-full p-2 border border-gray-300 rounded-md">
-              <option>HSC</option>
-              <option>Alim</option>
+              <option>Inter</option>
               <option>Diploma</option>
               <option>Others</option>
             </select>
@@ -404,16 +398,9 @@ const AdmissionForm: React.FC<FormProps> = ({
               Board
             </label>
             <select {...register("hscBoard")} className="mt-1 block w-full p-2 border border-gray-300 rounded-md">
-              <option>Barishal</option>
-              <option>Dhaka</option>
-              <option>Cumilla</option>
-              <option>Dinajpur</option>
-              <option>Jessore</option>
-              <option>Mymensingh</option>
-              <option>Rajshahi</option>
-              <option>Sylhet</option>
-              <option>Madrasah</option>
-              <option>BTEB</option>
+              <option>BIEAP</option>
+              <option>ISC</option>
+              <option>CBSE</option>
             </select>
             {errors.hscBoard && <p className="text-red-500">{errors.hscBoard.message}</p>}
           </div>

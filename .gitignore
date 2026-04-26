@@ -9,6 +9,12 @@
 # testing
 /coverage
 
+# venv (virtual environments)
+/venv
+backend/venv
+db_chatbot/venv
+**/venv/
+
 # next.js
 /.next/
 /out/

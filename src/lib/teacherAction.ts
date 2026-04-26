@@ -80,7 +80,7 @@ export const createTeacher = async (
       // revalidatePath("/dashboard/list/teachers");
       return { success: true, error: false };
     } catch (err) {
-      console.log(err);
+      console.error("Error details:", err, JSON.stringify(err, null, 2));
       return { success: false, error: true };
     }
   };
@@ -101,7 +101,7 @@ export const createTeacher = async (
       // revalidatePath("/list/teachers");
       return { success: true, error: false };
     } catch (err) {
-      console.log(err);
+      console.error("Error details:", err, JSON.stringify(err, null, 2));
       return { success: false, error: true };
     }
   };

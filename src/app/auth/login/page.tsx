@@ -43,7 +43,7 @@ export default function LoginPage() {
     <section className="bg-gray-50 dark:bg-gray-900 min-h-screen flex items-center justify-center">
       <div className="w-full max-w-md bg-white rounded-lg shadow-md p-6 dark:bg-gray-800">
         <div className="flex justify-center items-center gap-2">
-          <Image width={40} height={40} src="/logo.png" alt="logo" /> <span className="text-2xl font-bold mt-1">Gen School</span>
+          <Image width={40} height={40} src="/logo.png" alt="logo" /> <span className="text-2xl font-bold mt-1">AMS</span>
         </div>
         <h2 className="text-xl font-semibold text-center mt-4 text-gray-600 dark:text-white">
           Sign in to your account

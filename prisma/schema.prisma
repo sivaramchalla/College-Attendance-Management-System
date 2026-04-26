@@ -263,6 +263,10 @@ model Attendance {
   day     Day // Enum for the day of the week
   present Int // Field to indicate if the student is present 
   total   Int
+  imagePath String?  // Path to saved image if you want to store it
+  duration Int @default(0)
+  cameraId  String?  // Camera identifier
+  
 }
 
 model Finance {

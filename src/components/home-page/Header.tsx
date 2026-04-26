@@ -26,7 +26,7 @@ const Header = () => {
                     <div className="flex items-center">
                         <Link href="/" className="flex items-center gap-2">
                             <Image src="/logo.png" alt="logo" width={32} height={32} />
-                            <span className="font-bold text-2xl">GenSchool</span>
+                            <span className="font-bold text-2xl">Attendance Management System</span>
                         </Link>
                     </div>
 

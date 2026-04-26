@@ -88,19 +88,19 @@ const FinanceChartContainer = async () => {
               <div>
                 <p className="text-gray-500">Total Income</p>
                 <p className="font-semibold text-blue-500">
-                  ৳{yearlyStats.totalIncome.toLocaleString()}
+                  Rs{yearlyStats.totalIncome.toLocaleString()}
                 </p>
               </div>
               <div>
                 <p className="text-gray-500">Total Expense</p>
                 <p className="font-semibold text-purple-500">
-                  ৳{yearlyStats.totalExpense.toLocaleString()}
+                  Rs{yearlyStats.totalExpense.toLocaleString()}
                 </p>
               </div>
               <div>
                 <p className="text-gray-500">Net Income</p>
                 <p className={`font-semibold ${netIncome >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-                  {netIncome >= 0 ? '৳' : '-৳'}{Math.abs(netIncome).toLocaleString()}
+                  {netIncome >= 0 ? 'Rs' : 'Rs'}{Math.abs(netIncome).toLocaleString()}
                 </p>
               </div>
               <div>
